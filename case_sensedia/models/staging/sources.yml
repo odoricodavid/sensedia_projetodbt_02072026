@@ -1,0 +1,15 @@
+version: 2
+
+sources:
+  - name: raw_data
+    description: "Dados brutos de tickets e histórico da operação"
+    tables:
+      - name: raw_tickets
+        description: "Snapshots de tickets"
+      - name: raw_ticket_history
+        description: "Planilha manual de histórico"
+      - name: org_tenant
+        description: "Mapeamento organização para tenant e BU"
+
+
+  

@@ -1,0 +1,60 @@
+-- FIX: Foi corrigido com distinct na "raw_ticket_history", na camada intermediária "int_incidents.sql" linha incluindo o distinct
+
+(venv) PS C:\Users\David\Documents\SENSEDIA\Case DBT\case_sensedia> dbt run --full-refresh --select int_incidents    
+20:53:46  Running with dbt=1.11.12
+20:53:46  Registered adapter: duckdb=1.10.1
+20:53:47  [WARNING]: Configuration paths exist in your dbt_project.yml file which do not apply to any resources.
+There are 1 unused configuration paths:
+- models.case_sensedia.example
+20:53:47  Found 3 seeds, 5 models, 3 data tests, 3 sources, 485 macros
+20:53:47  
+20:53:47  Concurrency: 1 threads (target='dev')
+20:53:47  
+20:53:47  1 of 1 START sql view model main.int_incidents ................................. [RUN]
+20:53:47  1 of 1 OK created sql view model main.int_incidents ............................ [OK in 0.10s]
+20:53:47  
+20:53:47  Finished running 1 view model in 0 hours 0 minutes and 0.32 seconds (0.32s).
+20:53:47  
+20:53:47  Completed successfully
+20:53:47  
+20:53:47  Done. PASS=1 WARN=0 ERROR=0 SKIP=0 NO-OP=0 TOTAL=1
+(venv) PS C:\Users\David\Documents\SENSEDIA\Case DBT\case_sensedia> dbt run --full-refresh --select fact_incidents
+20:53:57  Running with dbt=1.11.12
+20:53:57  Registered adapter: duckdb=1.10.1
+20:53:58  [WARNING]: Configuration paths exist in your dbt_project.yml file which do not apply to any resources.
+There are 1 unused configuration paths:
+- models.case_sensedia.example
+20:53:58  Found 3 seeds, 5 models, 3 data tests, 3 sources, 485 macros
+20:53:58  
+20:53:58  Concurrency: 1 threads (target='dev')
+20:53:58  
+20:53:59  1 of 1 START sql incremental model main.fact_incidents ......................... [RUN]
+20:53:59  1 of 1 OK created sql incremental model main.fact_incidents .................... [OK in 0.22s]
+20:53:59  
+20:53:59  Finished running 1 incremental model in 0 hours 0 minutes and 0.45 seconds (0.45s).
+20:53:59  
+20:53:59  Completed successfully
+20:53:59  
+20:53:59  Done. PASS=1 WARN=0 ERROR=0 SKIP=0 NO-OP=0 TOTAL=1
+(venv) PS C:\Users\David\Documents\SENSEDIA\Case DBT\case_sensedia> dbt test                                      
+20:54:06  Running with dbt=1.11.12
+20:54:06  Registered adapter: duckdb=1.10.1
+20:54:07  [WARNING]: Configuration paths exist in your dbt_project.yml file which do not apply to any resources.
+There are 1 unused configuration paths:
+- models.case_sensedia.example
+20:54:07  Found 3 seeds, 5 models, 3 data tests, 3 sources, 485 macros
+20:54:07  
+20:54:07  Concurrency: 1 threads (target='dev')
+20:54:07  
+20:54:07  1 of 3 START test accepted_values_fact_incidents_sla_status__Atingido__Violado__Em_Andamento__Desconhecido  [RUN]
+20:54:07  1 of 3 PASS accepted_values_fact_incidents_sla_status__Atingido__Violado__Em_Andamento__Desconhecido  [PASS in 0.06s]
+20:54:07  2 of 3 START test not_null_fact_incidents_incident_sk .......................... [RUN]
+20:54:07  2 of 3 PASS not_null_fact_incidents_incident_sk ................................ [PASS in 0.02s]
+20:54:07  3 of 3 START test unique_fact_incidents_incident_sk ............................ [RUN]
+20:54:07  3 of 3 PASS unique_fact_incidents_incident_sk .................................. [PASS in 0.02s]
+20:54:07  
+20:54:07  Finished running 3 data tests in 0 hours 0 minutes and 0.30 seconds (0.30s).
+20:54:07  
+20:54:07  Completed successfully
+20:54:07  
+20:54:07  Done. PASS=3 WARN=0 ERROR=0 SKIP=0 NO-OP=0 TOTAL=3

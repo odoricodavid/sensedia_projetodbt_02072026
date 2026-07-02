@@ -1,0 +1,6 @@
+venv/
+*.duckdb
+target/
+dbt_packages/
+logs/
+.DS_Store

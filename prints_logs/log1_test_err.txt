@@ -1,0 +1,45 @@
+(venv) PS C:\Users\David\Documents\SENSEDIA\Case DBT\case_sensedia> dbt test 
+20:44:23  Running with dbt=1.11.12
+20:44:24  Registered adapter: duckdb=1.10.1
+20:44:24  [WARNING]: Configuration paths exist in your dbt_project.yml file which do not apply to any resources.
+There are 1 unused configuration paths:
+- models.case_sensedia.example
+20:44:25  Found 3 seeds, 5 models, 3 data tests, 3 sources, 485 macros
+20:44:25  
+20:44:25  Concurrency: 1 threads (target='dev')
+20:44:25  
+20:44:25  1 of 3 START test accepted_values_fact_incidents_sla_status__Atingido__Violado__Em_Andamento__Desconhecido  [RUN]
+20:44:25  1 of 3 PASS accepted_values_fact_incidents_sla_status__Atingido__Violado__Em_Andamento__Desconhecido  [PASS in 0.06s]
+20:44:25  2 of 3 START test not_null_fact_incidents_incident_sk .......................... [RUN]
+20:44:25  2 of 3 PASS not_null_fact_incidents_incident_sk ................................ [PASS in 0.02s]
+20:44:25  3 of 3 START test unique_fact_incidents_incident_sk ............................ [RUN]
+20:44:25  3 of 3 FAIL 1 unique_fact_incidents_incident_sk ................................ [FAIL 1 in 0.03s]
+20:44:25  
+20:44:25  Finished running 3 data tests in 0 hours 0 minutes and 0.31 seconds (0.31s).
+20:44:25  
+20:44:25  Completed with 1 error, 0 partial successes, and 0 warnings:
+20:44:25  
+20:44:25  Failure in test unique_fact_incidents_incident_sk (models\marts\marts.yml)
+20:44:25    Got 1 result, configured to fail if != 0
+20:44:25  
+20:44:25    compiled code at target\compiled\case_sensedia\models\marts\marts.yml\unique_fact_incidents_incident_sk.sql
+20:44:25  
+20:44:25  Done. PASS=2 WARN=0 ERROR=1 SKIP=0 NO-OP=0 TOTAL=3
+
+
+-- verificação do dado duplicado que foi identificado após test
+
+(venv) PS C:\Users\David\Documents\SENSEDIA\Case DBT\case_sensedia> dbt show --inline "select incident_sk, ticket_id, count(*) from {{ ref('fact_incidents') }} group by 1,2 having count(*) > 1"
+20:47:06  Running with dbt=1.11.12
+20:47:07  Registered adapter: duckdb=1.10.1
+20:47:08  [WARNING]: Configuration paths exist in your dbt_project.yml file which do not apply to any resources.
+There are 1 unused configuration paths:
+- models.case_sensedia.example
+20:47:08  Found 3 seeds, 5 models, 3 data tests, 1 sql operation, 3 sources, 485 macros
+20:47:08  
+20:47:08  Concurrency: 1 threads (target='dev')
+20:47:08  
+Previewing inline node:
+| incident_sk          | ticket_id | count_star() |
+| -------------------- | --------- | ------------ |
+| 1c9ac0159c94d8d0c... |       156 |            2 |

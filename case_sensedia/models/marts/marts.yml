@@ -1,0 +1,20 @@
+version: 2
+
+models:
+  - name: fact_incidents
+    description: "Tabela fato contendo todos os incidentes únicos da operação."
+    columns:
+      - name: incident_sk
+        description: "Surrogate key gerada por MD5 do ticket_id."
+        tests:
+          - unique
+          - not_null
+
+      - name: sla_status
+        description: "Status do SLA baseado no TTR."
+        tests:
+          - accepted_values:
+              values: ['Atingido', 'Violado', 'Em Andamento', 'Desconhecido']
+
+  - name: vw_incidents_metrics
+    description: "Visão agregada de métricas para consumo de BI."
